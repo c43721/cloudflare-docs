@@ -196,14 +196,12 @@ Auto Router ranks and selects from the following models when they match `cf-aig-
 ```json title="opencode.json"
 {
 	"$schema": "https://opencode.ai/config.json",
-	"enabled_providers": ["cloudflare-auto-gateway"],
-	"provider": {
+	"providers": {
 		"cloudflare-auto-gateway": {
-			"npm": "@ai-sdk/openai-compatible",
 			"name": "Cloudflare AI Gateway",
 			"options": {
 				"baseURL": "https://gateway.ai.cloudflare.com/v1/{env:CLOUDFLARE_ACCOUNT_ID}/{env:CLOUDFLARE_GATEWAY_ID}/compat",
-				"apiKey": "",
+				"env": ["CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_GATEWAY_ID"],
 				"headers": {
 					"cf-aig-authorization": "Bearer {env:CLOUDFLARE_API_TOKEN}"
 				}
@@ -211,7 +209,7 @@ Auto Router ranks and selects from the following models when they match `cf-aig-
 			"models": {
 				"cloudflare/auto": {
 					"name": "Cloudflare Auto",
-					"modalities": {
+					"capabilities": {
 						"input": ["text", "image"],
 						"output": ["text"]
 					},
@@ -219,7 +217,7 @@ Auto Router ranks and selects from the following models when they match `cf-aig-
 						"context": 1000000,
 						"output": 128000
 					},
-					"options": {
+					"settings": {
 						"max_completion_tokens": 32000
 					}
 				}
